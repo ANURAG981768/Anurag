@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anurag · Store Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #cdd5df;
+  --accent: #e8470a;
+  --accent2: #2563eb;
+  --green: #16a34a;
+  --yellow: #d97706;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --text: #1a1a2e;
+  --muted: #4a5568;
+  --font: 'Syne', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+/* ── TOP NAV ── */
+#topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(135deg, #12122a 0%, #1a1a2e 100%);
+  border-bottom: 3px solid var(--accent);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 24px;
+  height: 62px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.logo { font-size: 22px; font-weight: 800; letter-spacing: -1px; margin-right: 36px; white-space: nowrap; color: #ffffff; text-shadow: 0 0 30px rgba(232,71,10,0.4); }
+.logo span { color: var(--accent); }
+.nav-tabs { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
+.nav-tabs::-webkit-scrollbar { height: 0; }
+.tab-btn {
+  background: none; border: none; color: rgba(255,255,255,0.65);
+  font-family: var(--font); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 6px; cursor: pointer;
+  white-space: nowrap; transition: all .15s;
+}
+.tab-btn:hover { color: #ffffff; background: rgba(255,255,255,0.12); }
+.tab-btn.active { color: #ffffff; background: var(--accent); }
+
+/* ── PAGES ── */
+.page { display: none; padding: 24px 20px; max-width: 1100px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* ── SECTION HEADER ── */
+.page-header { margin-bottom: 24px; }
+.page-tag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+.page-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #12122a; }
+
+/* ── CARDS / GRID ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+@media(max-width:700px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+.card {
+  background: var(--card); border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+  border-radius: 14px; padding: 22px; transition: box-shadow .2s;
+}
+.card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.06); 
+}
+.card-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.card-value { font-size: 36px; font-weight: 800; letter-spacing: -1px; }
+.card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 12px 14px; cursor: pointer;
+  transition: all .15s; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.check-item:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(232,71,10,0.1); }
+.check-item.done { opacity: 0.45; }
+.check-item.done .check-text { text-decoration: line-through; }
+.check-box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; transition: all .15s; margin-top: 1px;
+}
+.check-item.done .check-box { background: var(--green); border-color: var(--green); }
+.check-text { font-size: 14px; line-height: 1.4; }
+.check-section { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 20px 0 8px; }
+
+/* ── SEARCH / FILTER ── */
+.search-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 200px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-family: var(--font); font-size: 14px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+.select-filter {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-family: var(--font); font-size: 13px; cursor: pointer;
+}
+.select-filter:focus { outline: none; border-color: var(--accent); }
+
+/* ── TABLE ── */
+.table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  background: #12122a; padding: 11px 16px;
+  text-align: left; font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.75); font-weight: 700;
+  border-bottom: 2px solid var(--border); white-space: nowrap;
+}
+td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; font-family: var(--mono);
+}
+.badge.in-stock { background: rgba(34,197,94,0.15); color: var(--green); }
+.badge.out { background: rgba(239,68,68,0.15); color: var(--red); }
+.badge.low { background: rgba(245,158,11,0.15); color: var(--yellow); }
+.badge.sellable { background: rgba(59,130,246,0.15); color: var(--accent2); }
+.badge.parts { background: rgba(168,85,247,0.15); color: var(--purple); }
+
+/* ── TASKS ── */
+.task-section { margin-bottom: 28px; }
+.task-section-title {
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px; margin-bottom: 12px;
+}
+.task-item {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13px; line-height: 1.5; margin-bottom: 6px;
+  color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.task-item::before { content: '→ '; color: var(--muted); }
+
+/* ── USED PHONES FORM ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:600px){ .form-grid{ grid-template-columns:1fr; } }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.form-input, .form-select {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-family: var(--font); font-size: 14px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+.form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); }
+.form-input::placeholder { color: var(--muted); }
+.btn {
+  background: linear-gradient(135deg, #e8470a, #ff6a2f); color: white; border: none;
+  border-radius: 10px; padding: 12px 26px;
+  font-family: var(--font); font-size: 14px; font-weight: 700;
+  letter-spacing: 0.5px; cursor: pointer; transition: all .2s;
+  box-shadow: 0 4px 14px rgba(232,71,10,0.3);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(232,71,10,0.4); }
+.btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+/* ── PROFIT BADGE ── */
+.profit-pos { color: var(--green); font-weight: 700; font-family: var(--mono); }
+.profit-neg { color: var(--red); font-weight: 700; font-family: var(--mono); }
+
+/* ── DATE BANNER ── */
+.date-banner {
+  background: #1a1a2e; border: 1px solid #2a2a4e;
+  border-radius: 10px; padding: 14px 18px; color: #ffffff;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+}
+.date-text { font-size: 13px; color: rgba(255,255,255,0.6); }
+.date-big { font-size: 18px; font-weight: 700; color: #ffffff; }
+.progress-row { display: flex; align-items: center; gap: 10px; }
+.progress-bar { width: 120px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+.progress-label { font-size: 12px; color: rgba(255,255,255,0.7); font-family: var(--mono); }
+
+/* ── SEPARATOR ── */
+.sep { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+.empty-icon { font-size: 36px; margin-bottom: 10px; }
+
+/* ── SCROLLABLE TABLE AREA ── */
+.scroll-table { max-height: 480px; overflow-y: auto; }
+.scroll-table thead th { position: sticky; top: 0; z-index: 2; }
+
+/* ── TABS WITHIN PAGE ── */
+.subtabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.subtab {
+  background: var(--surface); border: 1.5px solid var(--border);
+  color: var(--muted); font-family: var(--font); font-size: 12px;
+  font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 6px; cursor: pointer; transition: all .15s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.subtab:hover { color: var(--text); background: #eef2f7; }
+.subtab.active { background: rgba(255,95,46,0.12); border-color: var(--accent); color: var(--accent); }
+.subpage { display: none; }
+.subpage.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div id="topbar">
+  <div class="logo">Anurag<span>./</span></div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button class="tab-btn" onclick="showPage('checklist')">✅ Daily Checklist</button>
+    <button class="tab-btn" onclick="showPage('iphone-screens')">📱 iPhone Screens</button>
+    <button class="tab-btn" onclick="showPage('iphone-parts')">🔧 iPhone Parts</button>
+    <button class="tab-btn" onclick="showPage('samsung-screens')">📱 Samsung Screens</button>
+    <button class="tab-btn" onclick="showPage('samsung-parts')">🔧 Samsung Parts</button>
+    <button class="tab-btn" onclick="showPage('used-phones')">📦 Used Phones</button>
+    <button class="tab-btn" onclick="showPage('tasks')">📋 Employee Tasks</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- DASHBOARD -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header">
+    <div class="page-tag">Overview</div>
+    <div class="page-title">Store Dashboard</div>
+  </div>
+
+  <div class="date-banner">
+    <div>
+      <div class="date-text">Today</div>
+      <div class="date-big" id="dash-date"></div>
+    </div>
+    <div class="progress-row">
+      <div>
+        <div class="date-text" style="text-align:right">Daily Checklist</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+          <div class="progress-bar"><div class="progress-fill" id="dash-progress" style="width:0%"></div></div>
+          <div class="progress-label" id="dash-pct">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-bottom:16px;">
+    <div class="card">
+      <div class="card-label">iPhone Screens In Stock</div>
+      <div class="card-value" id="dash-iphone-screens" style="color:var(--accent2)">—</div>
+      <div class="card-sub">models with qty > 0</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Samsung Screens In Stock</div>
+      <div class="card-value" id="dash-samsung-screens" style="color:var(--purple)">—</div>
+      <div class="card-sub">models with qty > 0</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Used Phones Logged</div>
+      <div class="card-value" id="dash-phones" style="color:var(--green)">0</div>
+      <div class="card-sub">in inventory</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-label" style="margin-bottom:14px;">⚡ Quick Actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn" style="text-align:left;" onclick="showPage('checklist')">✅ Open Daily Checklist</button>
+        <button class="btn secondary" style="text-align:left;" onclick="showPage('iphone-screens')">📱 Check iPhone Screen Stock</button>
+        <button class="btn secondary" style="text-align:left;" onclick="showPage('used-phones')">📦 Log a Used Phone</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label" style="margin-bottom:14px;">📌 Store Mission</div>
+      <div style="font-size:14px;line-height:1.7;color:var(--text);">
+        Provide <strong>fast and reliable repairs</strong>, excellent customer service, organized inventory management, and a <strong>clean, welcoming environment</strong> for all customers.
+      </div>
+      <div class="sep" style="margin:14px 0;"></div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+        📌 Any screen used in a repair must be <strong style="color:var(--accent)">reordered the same day</strong>.<br>
+        📌 Greet every customer <strong style="color:var(--accent)">immediately</strong> upon entry.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- DAILY CHECKLIST -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-checklist" class="page">
+  <div class="page-header">
+    <div class="page-tag">Daily</div>
+    <div class="page-title">Employee Checklist</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div style="font-size:13px;color:var(--muted);">Click items to mark complete · Progress saves automatically</div>
+    <button class="btn secondary" onclick="resetChecklist()" style="font-size:12px;padding:8px 16px;">Reset All</button>
+  </div>
+  <div style="margin-bottom:16px;display:flex;align-items:center;gap:12px;">
+    <div class="progress-bar" style="width:200px;height:8px;"><div class="progress-fill" id="cl-progress" style="width:0%"></div></div>
+    <div class="progress-label" id="cl-pct">0 / 0 done</div>
+  </div>
+  <div class="checklist" id="checklist-container"></div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- IPHONE SCREENS -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-iphone-screens" class="page">
+  <div class="page-header">
+    <div class="page-tag">Inventory</div>
+    <div class="page-title">iPhone Screen Inventory</div>
+  </div>
+  <div class="search-row">
+    <input class="search-input" placeholder="Search model..." oninput="filterTable('iphone-screens-table', this.value)" />
+    <select class="select-filter" onchange="filterByStock('iphone-screens-table', this.value)">
+      <option value="">All Stock</option>
+      <option value="in">In Stock</option>
+      <option value="out">Out of Stock</option>
+    </select>
+  </div>
+  <div class="table-wrap scroll-table">
+    <table id="iphone-screens-table">
+      <thead>
+        <tr>
+          <th>iPhone Model</th>
+          <th>Screen Type</th>
+          <th>Price Min</th>
+          <th>Price Max</th>
+          <th>Stock</th>
+          <th>Supplier</th>
+          <th>Last Updated</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="iphone-screens-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- IPHONE PARTS -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-iphone-parts" class="page">
+  <div class="page-header">
+    <div class="page-tag">Inventory</div>
+    <div class="page-title">iPhone Repair Parts</div>
+  </div>
+  <div class="search-row">
+    <input class="search-input" placeholder="Search model or repair type..." oninput="filterTable('iphone-parts-table', this.value)" />
+    <select class="select-filter" id="iphone-parts-model-filter" onchange="filterTable('iphone-parts-table', document.querySelector('#page-iphone-parts .search-input').value)">
+      <option value="">All Models</option>
+    </select>
+  </div>
+  <div class="table-wrap scroll-table">
+    <table id="iphone-parts-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Repair Type</th>
+          <th>Part Needed</th>
+          <th>Price Min</th>
+          <th>Price Max</th>
+          <th>Stock</th>
+          <th>Supplier</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="iphone-parts-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SAMSUNG SCREENS -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-samsung-screens" class="page">
+  <div class="page-header">
+    <div class="page-tag">Inventory</div>
+    <div class="page-title">Samsung Screen Inventory</div>
+  </div>
+  <div class="search-row">
+    <input class="search-input" placeholder="Search model..." oninput="filterTable('samsung-screens-table', this.value)" />
+    <select class="select-filter" onchange="filterByStock('samsung-screens-table', this.value)">
+      <option value="">All Stock</option>
+      <option value="in">In Stock</option>
+      <option value="out">Out of Stock</option>
+    </select>
+  </div>
+  <div class="table-wrap scroll-table">
+    <table id="samsung-screens-table">
+      <thead>
+        <tr>
+          <th>Samsung Model</th>
+          <th>Screen Type</th>
+          <th>Price Min</th>
+          <th>Price Max</th>
+          <th>Stock</th>
+          <th>Supplier</th>
+          <th>Last Updated</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="samsung-screens-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SAMSUNG PARTS -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-samsung-parts" class="page">
+  <div class="page-header">
+    <div class="page-tag">Inventory</div>
+    <div class="page-title">Samsung Repair Parts</div>
+  </div>
+  <div class="search-row">
+    <input class="search-input" placeholder="Search model or repair type..." oninput="filterTable('samsung-parts-table', this.value)" />
+    <select class="select-filter" id="samsung-parts-model-filter" onchange="filterTable('samsung-parts-table', document.querySelector('#page-samsung-parts .search-input').value)">
+      <option value="">All Models</option>
+    </select>
+  </div>
+  <div class="table-wrap scroll-table">
+    <table id="samsung-parts-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Repair Type</th>
+          <th>Part Needed</th>
+          <th>Price Min</th>
+          <th>Price Max</th>
+          <th>Stock</th>
+          <th>Supplier</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="samsung-parts-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- USED PHONES -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-used-phones" class="page">
+  <div class="page-header">
+    <div class="page-tag">Inventory</div>
+    <div class="page-title">Used Phones Tracker</div>
+  </div>
+
+  <div class="subtabs">
+    <button class="subtab active" onclick="showSubpage('phones', 'add')">➕ Log New Phone</button>
+    <button class="subtab" onclick="showSubpage('phones', 'list')">📋 View All Phones</button>
+  </div>
+
+  <div id="phones-add" class="subpage active">
+    <div class="card">
+      <div class="card-label" style="margin-bottom:16px;">Add Phone to Inventory</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Date Bought</label>
+          <input class="form-input" type="date" id="ph-date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Brand</label>
+          <select class="form-select" id="ph-brand">
+            <option value="">Select...</option>
+            <option>Apple</option><option>Samsung</option><option>Google</option>
+            <option>Motorola</option><option>LG</option><option>OnePlus</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Model</label>
+          <input class="form-input" placeholder="e.g. iPhone 14 Pro" id="ph-model" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Storage</label>
+          <select class="form-select" id="ph-storage">
+            <option value="">Select...</option>
+            <option>32GB</option><option>64GB</option><option>128GB</option>
+            <option>256GB</option><option>512GB</option><option>1TB</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <input class="form-input" placeholder="e.g. Black" id="ph-color" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">IMEI / Serial</label>
+          <input class="form-input" placeholder="IMEI number" id="ph-imei" style="font-family:var(--mono);" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Carrier</label>
+          <select class="form-select" id="ph-carrier">
+            <option value="">Select...</option>
+            <option>Unlocked</option><option>T-Mobile</option><option>AT&T</option>
+            <option>Verizon</option><option>Cricket</option><option>Metro</option><option>Boost</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Condition</label>
+          <select class="form-select" id="ph-condition">
+            <option value="">Select...</option>
+            <option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option><option>For Parts</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Purchase Price ($)</label>
+          <input class="form-input" type="number" placeholder="0.00" id="ph-buy" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Est. Selling Price ($)</label>
+          <input class="form-input" type="number" placeholder="0.00" id="ph-sell" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Classification</label>
+          <select class="form-select" id="ph-class">
+            <option value="">Select...</option>
+            <option>Sellable</option><option>Parts Only</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">iCloud Status</label>
+          <select class="form-select" id="ph-icloud">
+            <option value="">Select...</option>
+            <option>Locked</option><option>Unlocked / Clean</option><option>N/A</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label">Known Issues</label>
+          <input class="form-input" placeholder="e.g. Cracked screen, bad battery" id="ph-issues" />
+        </div>
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label">Notes</label>
+          <input class="form-input" placeholder="Any other notes..." id="ph-notes" />
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;">
+        <button class="btn" onclick="addPhone()">Save Phone</button>
+        <button class="btn secondary" onclick="clearPhoneForm()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="phones-list" class="subpage">
+    <div class="search-row">
+      <input class="search-input" placeholder="Search by model, brand, IMEI..." oninput="filterTable('phones-table', this.value)" />
+      <select class="select-filter" onchange="filterPhonesByClass(this.value)">
+        <option value="">All Types</option>
+        <option value="Sellable">Sellable</option>
+        <option value="Parts Only">Parts Only</option>
+      </select>
+    </div>
+    <div class="table-wrap scroll-table">
+      <table id="phones-table">
+        <thead>
+          <tr>
+            <th>Date</th><th>Brand</th><th>Model</th><th>Storage</th>
+            <th>Color</th><th>Carrier</th><th>Condition</th>
+            <th>Bought $</th><th>Sell $</th><th>Profit</th>
+            <th>Type</th><th>Issues</th><th>Notes</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="phones-body"></tbody>
+      </table>
+    </div>
+    <div id="phones-empty" class="empty" style="display:none;">
+      <div class="empty-icon">📦</div>
+      No phones logged yet. Use "Log New Phone" to add one.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- EMPLOYEE TASKS -->
+<!-- ════════════════════════════════════════════ -->
+<div id="page-tasks" class="page">
+  <div class="page-header">
+    <div class="page-tag">Reference</div>
+    <div class="page-title">Employee Tasks & Responsibilities</div>
+  </div>
+  <div id="tasks-container"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+<script>
+// ── DATA ──────────────────────────────────────────────────
+
+const iphoneScreens = [
+  ["iPhone 16 Pro Max","OEM",200,320,1,"","",""],
+  ["iPhone 16 Pro","OEM",200,289.99,0,"","2026-05-09",""],
+  ["iPhone 16 Plus","OEM",170,200,0,"","2026-05-09",""],
+  ["iPhone 16","OEM",170,220,0,"","2026-05-09",""],
+  ["iPhone 16e","OEM",189.99,280,0,"","2026-05-09",""],
+  ["iPhone 15 Pro Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 15 Pro","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 15 Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 15","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 14 Pro Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 14 Pro","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 14 Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 14","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 13 Pro Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 13 Pro","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 13","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 13 Mini","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 12 Pro Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 12 Pro","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 12","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 12 Mini","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 11 Pro Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 11 Pro","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 11","OEM","","",0,"","2026-05-09",""],
+  ["iPhone XS Max","OEM","","",0,"","2026-05-09",""],
+  ["iPhone XS","OEM","","",0,"","2026-05-09",""],
+  ["iPhone XR","OEM","","",0,"","2026-05-09",""],
+  ["iPhone X","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 8 Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 8","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 7 Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 7","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 6s Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 6s","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 6 Plus","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 6","OEM","","",0,"","2026-05-09",""],
+  ["iPhone SE 3rd Gen","OEM","","",0,"","2026-05-09",""],
+  ["iPhone SE 2nd Gen","OEM","","",0,"","2026-05-09",""],
+  ["iPhone SE 1st Gen","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 5s","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 5","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 4s","OEM","","",0,"","2026-05-09",""],
+  ["iPhone 4","OEM","","",0,"","2026-05-09",""],
+];
+
+// iPhone parts — sample subset (real data structure)
+const iphoneParts = (() => {
+  const models = ["iPhone 16 Pro Max","iPhone 16 Pro","iPhone 16 Plus","iPhone 16","iPhone 16e","iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15 Plus","iPhone 15","iPhone 14 Pro Max","iPhone 14 Pro","iPhone 14 Plus","iPhone 14","iPhone 13 Pro Max","iPhone 13 Pro","iPhone 13","iPhone 13 Mini","iPhone 12 Pro Max","iPhone 12 Pro","iPhone 12","iPhone 12 Mini","iPhone 11 Pro Max","iPhone 11 Pro","iPhone 11","iPhone XS Max","iPhone XS","iPhone XR","iPhone X","iPhone 8 Plus","iPhone 8","iPhone 7 Plus","iPhone 7"];
+  const repairs = [
+    ["Battery Replacement","Battery"],
+    ["Back Glass Replacement","Back Glass / Rear Housing"],
+    ["Charging Port Replacement","Charging Port Flex Cable"],
+    ["Rear Camera Replacement","Rear Camera Module"],
+    ["Front Camera Replacement","Front Camera Flex"],
+    ["Camera Lens Replacement","Rear Camera Lens Glass"],
+    ["Loudspeaker Replacement","Loudspeaker"],
+    ["Earpiece Speaker Replacement","Earpiece Speaker"],
+    ["Microphone Repair","Charging Port / Microphone Flex"],
+    ["Power Button Repair","Power Button Flex Cable"],
+    ["Volume Button Repair","Volume Button Flex Cable"],
+    ["Mute Switch Repair","Mute Switch Flex Cable"],
+    ["Vibration Motor Replacement","Taptic Engine / Vibrator"],
+    ["SIM Tray Replacement","SIM Tray"],
+    ["Housing / Frame Replacement","Housing / Midframe"],
+    ["Wi-Fi / Bluetooth Antenna Repair","Antenna Flex"],
+    ["Face ID / Proximity Sensor Repair","Face ID / Proximity Sensor Flex"],
+    ["Water Damage Cleaning","Cleaning Supplies / Consumables"],
+  ];
+  const rows = [];
+  models.forEach(m => repairs.forEach(r => rows.push([m, r[0], r[1], "", "", 0, "", "2026-05-09", ""])));
+  return rows;
+})();
+
+const samsungScreens = [
+  ["Galaxy S26 Ultra","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S26+","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S26","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S26 Edge","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z TriFold","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold7 - Inner Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold7 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip7 - Main Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip7 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S25 Ultra","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S25+","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S25","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S25 Edge","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S25 FE","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold6 - Inner Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold6 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip6 - Main Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip6 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A57 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A56 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A36 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A26 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A16 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S24 Ultra","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S24+","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S24","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S24 FE","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold5 - Inner Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold5 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip5 - Main Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip5 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A55 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A35 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A25 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy A15 5G","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S23 Ultra","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S23+","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S23","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S23 FE","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold4 - Inner Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold4 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip4 - Main Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip4 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S22 Ultra","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S22+","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy S22","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold3 - Inner Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Fold3 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip3 - Main Display","OEM Service Pack","","",0,"","2026-05-09",""],
+  ["Galaxy Z Flip3 - Cover Display","OEM Service Pack","","",0,"","2026-05-09",""],
+];
+
+const samsungParts = (() => {
+  const models = ["Galaxy S26 Ultra","Galaxy S26+","Galaxy S26","Galaxy S25 Ultra","Galaxy S25+","Galaxy S25","Galaxy S24 Ultra","Galaxy S24+","Galaxy S24","Galaxy S23 Ultra","Galaxy S23+","Galaxy S23","Galaxy S22 Ultra","Galaxy S22+","Galaxy S22","Galaxy Note20 Ultra","Galaxy Note20","Galaxy Note10+","Galaxy Note10","Galaxy A56 5G","Galaxy A36 5G","Galaxy A26 5G","Galaxy A55 5G","Galaxy A35 5G","Galaxy A25 5G"];
+  const repairs = [
+    ["Battery Replacement","Battery"],
+    ["Back Glass Replacement","Back Glass / Rear Housing"],
+    ["Charging Port Replacement","Charging Port Flex Cable"],
+    ["USB-C Port Repair","USB-C Connector Board"],
+    ["Rear Camera Replacement","Rear Camera Module"],
+    ["Front Camera Replacement","Front Camera Module"],
+    ["Camera Lens Replacement","Camera Lens Glass"],
+    ["Loudspeaker Replacement","Loudspeaker"],
+    ["Earpiece Speaker Replacement","Earpiece Speaker"],
+    ["Microphone Repair","Microphone Flex"],
+    ["Power Button Repair","Power Button Flex Cable"],
+    ["Volume Button Repair","Volume Button Flex Cable"],
+    ["Fingerprint Sensor Repair","Fingerprint Sensor"],
+    ["Face Unlock Sensor Repair","Front Sensor Flex"],
+    ["Vibration Motor Replacement","Vibration Motor"],
+    ["SIM Tray Replacement","SIM Tray"],
+    ["Housing / Frame Replacement","Housing / Midframe"],
+    ["Wi-Fi / Bluetooth Antenna Repair","Antenna Flex"],
+    ["Water Damage Cleaning","Cleaning Supplies / Consumables"],
+  ];
+  const rows = [];
+  models.forEach(m => repairs.forEach(r => rows.push([m, r[0], r[1], "", "", 0, "", "2026-05-09", ""])));
+  return rows;
+})();
+
+const checklistData = [
+  { section: "☎️ Customer Service" },
+  { text: "Greet every customer professionally upon entry" },
+  { text: "Never leave a customer unattended" },
+  { text: "Follow up with customers regarding repair updates" },
+  { text: "Inform customers about any repair delays" },
+  { text: "Verify repair pricing using the price list" },
+  { text: "Offer accessories or tempered glass when appropriate" },
+  { text: "Keep accurate repair notes (name, phone, code, repair type)" },
+  { text: "Answer phone / check voicemail" },
+  { section: "🔧 Repair & Inventory" },
+  { text: "Order any screen used during repairs TODAY (same day)" },
+  { text: "Verify inventory before ordering new parts" },
+  { text: "Organize customer devices by repair status" },
+  { text: "Label and organize repair parts properly" },
+  { text: "Ensure tools and repair stations are organized" },
+  { text: "Track store phones and update device info if needed" },
+  { section: "🗂️ Store Organization" },
+  { text: "Make sure all phone cases are properly displayed on shelves" },
+  { text: "Organize back stock phone cases by phone type" },
+  { text: "Ensure tempered glasses are organized by model" },
+  { text: "Remove any items left on the floor" },
+  { text: "Keep shelves clean and restocked" },
+  { section: "🧹 Cleaning" },
+  { text: "Vacuum the store" },
+  { text: "Clean the reception desk" },
+  { text: "Remove trash" },
+  { text: "Clean repair workstations" },
+  { text: "Keep the store presentable and professional" },
+  { section: "📚 Training & Professionalism" },
+  { text: "Practice repair techniques when possible" },
+  { text: "Maintain professionalism with customers and coworkers" },
+  { text: "Communicate important info with management" },
+  { text: "Arrive on time — maintain a positive attitude" },
+];
+
+const tasksData = [
+  {
+    title: "1. Customer Service Excellence",
+    items: [
+      "Greet every customer immediately and professionally — never ignore someone entering the store",
+      "Work with customers on pricing by referring to the approved price range or contacting a manager",
+      "Explain repairs clearly and honestly. Keep customers updated on progress",
+      "Notify customers immediately if delays occur or repair times cannot be honored",
+      "Keep accurate notes: device status, repair history, customer name, phone number, code",
+      "Organize devices by status: Ready for Pickup · Waiting for Parts · In Repair · Cannot Repair · Abandoned · Awaiting Approval",
+      "Know where phone cases and accessories are located. Learn how to install tempered glass protectors",
+      "Recommend accessories professionally when appropriate",
+      "Vacuum daily and keep the reception desk clean and organized",
+    ]
+  },
+  {
+    title: "2. Phone Cases & Accessories",
+    items: [
+      "Ensure all phone cases are properly displayed on shelves",
+      "Restock empty shelves regularly",
+      "Organize accessories neatly — label back stock clearly by phone model",
+      "Use tags or bins for easy identification. Never mix different models",
+      "No phone cases or accessories left on the floor — ever",
+      "Keep tempered glasses organized by model and type",
+      "Report low inventory to management",
+    ]
+  },
+  {
+    title: "3. Phone Parts & Store Devices",
+    items: [
+      "Identify and organize all store-owned phones. Track model, carrier, lock status, iCloud, price range, condition",
+      "Classify devices as Sellable or Parts Only",
+      "Organize parts by phone type and model — label all inventory clearly",
+      "Verify inventory before ordering new parts",
+      "⚠️ Any screen used for a repair MUST be reordered the same day",
+      "Inform management about low stock items immediately",
+    ]
+  },
+  {
+    title: "4. Repair Skills",
+    items: [
+      "Learn screen replacement procedures and proper repair safety",
+      "Learn how to use repair tools correctly",
+      "Ask questions and seek guidance when unsure — never guess on a customer device",
+      "Watch training videos and observe experienced technicians",
+      "Practice organization and efficiency during repairs",
+    ]
+  },
+  {
+    title: "5. General Expectations",
+    items: [
+      "Be punctual and dependable",
+      "Maintain a positive attitude — respect customers, coworkers, and store property",
+      "Avoid personal phone use during busy hours",
+      "Communicate clearly with coworkers and management",
+      "Help coworkers when needed and share important information",
+      "Protect customer devices and personal information at all times",
+      "Report issues immediately",
+    ]
+  },
+];
+
+// ── STATE ──
+let phones = JSON.parse(localStorage.getItem('storePhones') || '[]');
+let checklistState = JSON.parse(localStorage.getItem('checklistState') || '{}');
+
+// ── PAGE NAV ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'dashboard') updateDashboard();
+  if (id === 'checklist') renderChecklist();
+  if (id === 'used-phones') renderPhones();
+}
+
+function showSubpage(group, id) {
+  document.querySelectorAll(`[id^="${group}-"]`).forEach(p => p.classList.remove('active'));
+  document.querySelectorAll(`.subtab`).forEach(b => b.classList.remove('active'));
+  document.getElementById(group + '-' + id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'list') renderPhones();
+}
+
+// ── TABLES ──
+function fmt$(v) { return v !== "" && v !== null && v !== undefined ? '$' + Number(v).toFixed(2) : '—'; }
+function stockBadge(qty) {
+  if (qty > 0) return `<span class="badge in-stock">${qty} in stock</span>`;
+  return `<span class="badge out">Out of Stock</span>`;
+}
+
+function renderTable(tbodyId, rows) {
+  document.getElementById(tbodyId).innerHTML = rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+}
+
+function buildIphoneScreensRows(data) {
+  return data.map(r => [r[0], r[1], fmt$(r[2]), fmt$(r[3]), stockBadge(r[4]), r[5]||'—', r[6]||'—', r[7]||'—']);
+}
+function buildIphonePartsRows(data) {
+  return data.map(r => [r[0], r[1], r[2], fmt$(r[3]), fmt$(r[4]), stockBadge(r[5]), r[6]||'—', r[8]||'—']);
+}
+
+function filterTable(tableId, query) {
+  const q = query.toLowerCase();
+  const modelFilter = tableId === 'iphone-parts-table'
+    ? document.getElementById('iphone-parts-model-filter').value.toLowerCase()
+    : tableId === 'samsung-parts-table'
+      ? document.getElementById('samsung-parts-model-filter').value.toLowerCase()
+      : '';
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const matchQ = !q || text.includes(q);
+    const matchM = !modelFilter || text.includes(modelFilter);
+    row.style.display = matchQ && matchM ? '' : 'none';
+  });
+}
+
+function filterByStock(tableId, val) {
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    if (!val) { row.style.display = ''; return; }
+    const isIn = row.textContent.includes('in stock');
+    row.style.display = (val === 'in' && isIn) || (val === 'out' && !isIn) ? '' : 'none';
+  });
+}
+
+function filterPhonesByClass(val) {
+  const rows = document.getElementById('phones-table').querySelectorAll('tbody tr');
+  rows.forEach(row => {
+    row.style.display = !val || row.textContent.includes(val) ? '' : 'none';
+  });
+}
+
+// ── IPHONE SCREENS ──
+function renderIphoneScreens() {
+  const rows = buildIphoneScreensRows(iphoneScreens);
+  renderTable('iphone-screens-body', rows);
+}
+
+// ── IPHONE PARTS ──
+function renderIphoneParts() {
+  const rows = buildIphonePartsRows(iphoneParts);
+  renderTable('iphone-parts-body', rows);
+  const models = [...new Set(iphoneParts.map(r => r[0]))];
+  const sel = document.getElementById('iphone-parts-model-filter');
+  models.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; sel.appendChild(o); });
+}
+
+function renderSamsungScreens() {
+  const rows = samsungScreens.map(r => [r[0], r[1], fmt$(r[2]), fmt$(r[3]), stockBadge(r[4]), r[5]||'—', r[6]||'—', r[7]||'—']);
+  renderTable('samsung-screens-body', rows);
+}
+
+function renderSamsungParts() {
+  const rows = samsungParts.map(r => [r[0], r[1], r[2], fmt$(r[3]), fmt$(r[4]), stockBadge(r[5]), r[6]||'—', r[8]||'—']);
+  renderTable('samsung-parts-body', rows);
+  const models = [...new Set(samsungParts.map(r => r[0]))];
+  const sel = document.getElementById('samsung-parts-model-filter');
+  models.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; sel.appendChild(o); });
+}
+
+// ── CHECKLIST ──
+function renderChecklist() {
+  const container = document.getElementById('checklist-container');
+  container.innerHTML = '';
+  let total = 0, done = 0;
+  checklistData.forEach((item, i) => {
+    if (item.section) {
+      const s = document.createElement('div');
+      s.className = 'check-section';
+      s.textContent = item.section;
+      container.appendChild(s);
+    } else {
+      const key = 'cl_' + i;
+      const isDone = !!checklistState[key];
+      if (isDone) done++;
+      total++;
+      const el = document.createElement('div');
+      el.className = 'check-item' + (isDone ? ' done' : '');
+      el.innerHTML = `<div class="check-box">${isDone ? '✓' : ''}</div><div class="check-text">${item.text}</div>`;
+      el.onclick = () => { checklistState[key] = !checklistState[key]; localStorage.setItem('checklistState', JSON.stringify(checklistState)); renderChecklist(); updateDashboard(); };
+      container.appendChild(el);
+    }
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('cl-progress').style.width = pct + '%';
+  document.getElementById('cl-pct').textContent = `${done} / ${total} done`;
+}
+
+function resetChecklist() {
+  checklistState = {};
+  localStorage.setItem('checklistState', JSON.stringify(checklistState));
+  renderChecklist();
+  updateDashboard();
+}
+
+// ── PHONES ──
+function addPhone() {
+  const ph = {
+    date: document.getElementById('ph-date').value,
+    brand: document.getElementById('ph-brand').value,
+    model: document.getElementById('ph-model').value,
+    storage: document.getElementById('ph-storage').value,
+    color: document.getElementById('ph-color').value,
+    imei: document.getElementById('ph-imei').value,
+    carrier: document.getElementById('ph-carrier').value,
+    condition: document.getElementById('ph-condition').value,
+    buy: parseFloat(document.getElementById('ph-buy').value)||0,
+    sell: parseFloat(document.getElementById('ph-sell').value)||0,
+    cls: document.getElementById('ph-class').value,
+    icloud: document.getElementById('ph-icloud').value,
+    issues: document.getElementById('ph-issues').value,
+    notes: document.getElementById('ph-notes').value,
+  };
+  if (!ph.model) { alert('Please enter a model name.'); return; }
+  phones.push(ph);
+  localStorage.setItem('storePhones', JSON.stringify(phones));
+  clearPhoneForm();
+  alert('Phone saved! ✅');
+  updateDashboard();
+}
+
+function clearPhoneForm() {
+  ['ph-date','ph-brand','ph-model','ph-storage','ph-color','ph-imei','ph-carrier','ph-condition','ph-buy','ph-sell','ph-class','ph-icloud','ph-issues','ph-notes'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+function deletePhone(idx) {
+  if (!confirm('Delete this phone?')) return;
+  phones.splice(idx, 1);
+  localStorage.setItem('storePhones', JSON.stringify(phones));
+  renderPhones();
+  updateDashboard();
+}
+
+function renderPhones() {
+  const tbody = document.getElementById('phones-body');
+  const empty = document.getElementById('phones-empty');
+  if (!phones.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = phones.map((p, i) => {
+    const profit = p.sell - p.buy;
+    const pStr = `<span class="${profit >= 0 ? 'profit-pos' : 'profit-neg'}">${profit >= 0 ? '+' : ''}$${profit.toFixed(2)}</span>`;
+    const clsBadge = p.cls === 'Sellable' ? `<span class="badge sellable">Sellable</span>` : p.cls ? `<span class="badge parts">Parts</span>` : '—';
+    return `<tr>
+      <td style="font-family:var(--mono);font-size:12px;">${p.date||'—'}</td>
+      <td>${p.brand||'—'}</td>
+      <td><strong>${p.model||'—'}</strong></td>
+      <td style="font-family:var(--mono);font-size:12px;">${p.storage||'—'}</td>
+      <td>${p.color||'—'}</td>
+      <td>${p.carrier||'—'}</td>
+      <td>${p.condition||'—'}</td>
+      <td style="font-family:var(--mono);font-size:12px;">$${p.buy.toFixed(2)}</td>
+      <td style="font-family:var(--mono);font-size:12px;">$${p.sell.toFixed(2)}</td>
+      <td>${pStr}</td>
+      <td>${clsBadge}</td>
+      <td style="font-size:12px;color:var(--muted);">${p.issues||'—'}</td>
+      <td style="font-size:12px;color:var(--muted);">${p.notes||'—'}</td>
+      <td><button class="btn secondary" style="font-size:11px;padding:4px 10px;" onclick="deletePhone(${i})">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── TASKS ──
+function renderTasks() {
+  const container = document.getElementById('tasks-container');
+  container.innerHTML = tasksData.map(section => `
+    <div class="task-section">
+      <div class="task-section-title">${section.title}</div>
+      ${section.items.map(t => `<div class="task-item">${t}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+// ── DASHBOARD ──
+function updateDashboard() {
+  const now = new Date();
+  document.getElementById('dash-date').textContent = now.toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  const inStockI = iphoneScreens.filter(r => r[4] > 0).length;
+  const inStockS = samsungScreens.filter(r => r[4] > 0).length;
+  document.getElementById('dash-iphone-screens').textContent = inStockI;
+  document.getElementById('dash-samsung-screens').textContent = inStockS;
+  document.getElementById('dash-phones').textContent = phones.length;
+
+  const total = checklistData.filter(i => i.text).length;
+  const done = Object.values(checklistState).filter(Boolean).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('dash-progress').style.width = pct + '%';
+  document.getElementById('dash-pct').textContent = pct + '%';
+}
+
+// ── SET DATE DEFAULT ──
+document.getElementById('ph-date').valueAsDate = new Date();
+
+// ── INIT ──
+renderIphoneScreens();
+renderIphoneParts();
+renderSamsungScreens();
+renderSamsungParts();
+renderTasks();
+updateDashboard();
+</script>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:32px 20px 24px;color:#9aa5b4;font-size:11px;letter-spacing:2px;text-transform:uppercase;border-top:1px solid #cdd5df;margin-top:40px;">
+  Anurag Cell Phone Repair &nbsp;·&nbsp; Store Management Hub
+</div>
+</body>
+</html>
